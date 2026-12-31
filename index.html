@@ -58,19 +58,26 @@ button:focus-visible{outline:3px solid #fff}
 #ctl button{font:400 14px/20px Aw;letter-spacing:.05em;color:#ff8df3;text-shadow:0 0 8px #ff3df0}#ctl #J{color:#7ef6ff;text-shadow:0 0 8px #19d3ff}
 @media(orientation:landscape) and (max-height:560px){#over{gap:7px}#over h1 b{font-size:58px}#over h1.w b,#over h1.t b{font-size:46px}#over h1 i{font-size:40px}#over button{padding:10px 24px}#ctl button,#ctl #J{text-shadow:0 0 4px #2a1552,2px 2px 0 #2a1552,-1px -1px 0 #2a1552}}
 
-#over .he{display:flex;gap:8px;justify-content:center}#over .he button{flex:1;min-width:0;margin:0;padding:6px 2px 7px;background:#2a1552!important;border:2px solid #7a4bd0;box-shadow:none!important;font:400 13px Aw;letter-spacing:.03em;text-shadow:none;color:#cdb8ff}#over .he canvas{display:block;width:100%;height:66px;margin-bottom:3px;pointer-events:none}
-#over .he button[aria-pressed=true]{border-color:#7ef6ff;color:#fff;box-shadow:0 0 14px #19d3ff!important;background:#46248c!important}
-@media(orientation:landscape) and (max-height:560px){.bx{width:min(100%,420px)}#over .he canvas{height:54px}#over .he button{padding:3px 2px}#over .r~.he canvas{height:32px;margin:0}#over .r{line-height:1.2}#over .tot{padding-top:4px;border-width:2px}}
-@media(orientation:portrait) and (max-height:700px){#over{padding-top:7%;gap:10px}#over h1.t b{font-size:min(15vw,60px)}#over button{padding:12px 24px}.bx{padding:8px 12px}#over .he canvas{height:52px}}
+
+
+@media(orientation:landscape) and (max-height:560px){.bx{width:min(100%,420px)}#over .r{line-height:1.2}#over .tot{padding-top:4px;border-width:2px}}
+@media(orientation:portrait) and (max-height:700px){#over{padding-top:7%;gap:10px}#over h1.t b{font-size:min(15vw,60px)}#over button{padding:12px 24px}.bx{padding:8px 12px}}
 #over .ko{color:#fff}#over .ko b{font:400 30px/1 Ch;color:#7ef6ff;text-shadow:0 0 10px #19d3ff;margin-right:.15em;vertical-align:-3px}#over .ko span{display:block;color:#ffb3f3;font-size:15px}
 @media(orientation:landscape) and (max-height:560px){#over .ko b{font-size:22px;vertical-align:-1px}#over .ko span{display:inline;margin-left:.4em}#over .bx .ko{line-height:1.1}}
-@media(orientation:portrait) and (max-height:700px){#over .ko span{display:inline;margin-left:.3em;font-size:13px}#over{padding-top:4%}#over .r~.he canvas{height:30px}#over .bx:has(.ko){gap:3px}}
+@media(orientation:portrait) and (max-height:700px){#over .ko span{display:inline;margin-left:.3em;font-size:13px}#over{padding-top:4%}#over .bx:has(.ko){gap:3px}}
 @media(orientation:portrait){#over .r{line-height:1.2}#over .bx:has(.ko){gap:5px}#over .tot{padding-top:6px}}
-@media(orientation:portrait) and (min-height:701px){#over .r~.he canvas{height:46px}}
 
 #over .say{display:flex;align-items:flex-end;gap:14px;text-align:left}#over .say canvas{flex:none;width:92px;height:104px}#over .bx .say p{flex:1;position:relative;background:#fff6fd;color:#2a1552;border-radius:14px;padding:10px 13px 11px;font-size:17px;line-height:1.32;max-width:none;margin-bottom:12px;box-shadow:0 0 12px #ff3df080}#over .say p::before{content:'';position:absolute;left:-11px;bottom:16px;border:solid transparent;border-width:7px 12px 7px 0;border-right-color:#fff6fd}#over .say p b{display:block;font:400 13px/1.3 Aw;color:#b41fd0;letter-spacing:.04em}
 @media(orientation:landscape) and (max-height:560px){#over .say canvas{width:76px;height:78px}#over .bx .say p{font-size:16px;padding:7px 12px 8px;margin-bottom:6px}}
 @media(orientation:portrait) and (max-height:700px){#over .say canvas{width:78px;height:84px}#over .bx .say p{font-size:16px;padding:7px 11px 8px;margin-bottom:6px}#over:has(.say){padding-top:46px}}
+
+.fi{display:grid;gap:10px}.fi>div:first-child{display:grid;gap:8px}
+@media(orientation:landscape) and (max-height:560px){#over .bx:has(.fi){width:min(100%,450px)}.fi{grid-template-columns:1fr 1fr;gap:18px;align-items:center}.fi>div:first-child{gap:1px}#over .fi .say{flex-direction:column-reverse;align-items:center;gap:8px}#over .bx .fi .say p{margin:0;width:100%;box-sizing:border-box}#over .fi .say p::before{left:50%;bottom:-11px;border-width:12px 7px 0;border-color:#fff6fd transparent transparent}}
+@media(orientation:portrait) and (max-height:700px){.fi{gap:4px}.fi>div:first-child{gap:1px}#over .fi .r{line-height:1.25}#over .fi .say canvas{width:60px;height:52px}#over .bx .fi .say p{font-size:15px;padding:5px 10px 6px;margin-bottom:2px}#over:has(.fi){padding-top:4%;gap:8px}}
+@media(orientation:portrait) and (min-height:701px) and (max-height:860px){.fi,.fi>div:first-child{gap:4px}#over .fi .r{line-height:1.3}#over .fi .say canvas{width:78px;height:70px}#over .bx .fi .say p{margin-bottom:4px}#over:has(.fi){padding-top:9%;gap:14px}}
+body:has(#over:not([hidden]) .fi) #st{visibility:hidden}
+
+@media(orientation:portrait){#over h1.t~button{margin-top:auto;margin-bottom:18px}}
 </style>
 </head>
 <body>
@@ -81,9 +88,9 @@ button:focus-visible{outline:3px solid #fff}
  </div>
  <div id="ctl"><button id="S"><i></i>FONCER</button><button id="J"><i></i>SAUTER</button></div>
 </div>
-<script src="sprites.js?v=40"></script>
-<script src="music.js?v=40"></script>
-<script src="game.js?v=40"></script>
-<script src="song.js?v=40" async onload="MUSIC.load()"></script>
+<script src="sprites.js?v=41"></script>
+<script src="music.js?v=41"></script>
+<script src="game.js?v=41"></script>
+<script src="song.js?v=41" async onload="MUSIC.load()"></script>
 </body>
 </html>
