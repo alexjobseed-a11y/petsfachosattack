@@ -134,9 +134,9 @@ function title(){mode='title';FB=FT=0;begin();over('PETS FACHOS\nAttack\u00a0!',
 function go(){SH={n:0,t:0,s:''};FB=FT=CH=0;begin();mode='play';hud(1);MUSIC.play(PART[wish])}
 
 var SAY={
- loqui:{mur:['UN MUR ! Je l’ai trouvé avec ma tête !','J’ai gagné contre le mur ! Non ? On vérifie ? ENCORE !','Le bâton est intact. LE BÂTON EST INTACT.','C’était un accident. Un accident très précis.'],
+ loqui:{mur:['UN MUR ! Je l’ai trouvé avec ma tête !','J’ai gagné contre le mur ! Non ? On vérifie ? ENCORE !','Ma corne est intacte. MA CORNE EST INTACTE !','C’était un accident. Un accident très précis.'],
   vide:['J’ai vu un bâton en bas ! C’était un nuage. ENCORE !','Je sais voler ! Je ne sais pas atterrir !','J’ai suivi mon nez. Mon nez ne connaît pas le vide.','On tombe, on remue la queue, on repart !'],
-  facho:['Je voulais le mordre ! J’ai oublié d’ouvrir la bouche !','Il n’a même pas lancé la balle ! Quel monstre !','Mon bâton était prêt. MOI, PRESQUE.','Celui-là, il a un goût de rien du tout. Grrr !'],
+  facho:['Je voulais le mordre ! J’ai oublié d’ouvrir la bouche !','Il n’a même pas lancé la balle ! Quel monstre !','Ma corne était prête. MOI, PRESQUE.','Celui-là, il a un goût de rien du tout. Grrr !'],
   pause:['Pause ? PAUSE ? D’accord. Je suis TRÈS calme.']},
  wicca:{mur:['Un mur. Comme c’est original.','L’île a bougé. Ne discute pas.','J’ai vérifié : c’est solide.','Ce mur vient d’entrer sur ma liste.'],
   vide:['Je ne tombe pas. J’explore vers le bas.','Neuf vies, disent-ils. Je tiens les comptes.','On retombe toujours sur ses pattes. Encore faut-il un sol.','Le vide et moi, on s’est regardés. Il a perdu.'],
@@ -169,7 +169,7 @@ addEventListener('keydown',function(e){if(mode!=='play'||paused)return;if(KJ[e.c
 
 
 var cv=$('cv'),cx=cv.getContext('2d',{alpha:false}),W=1792,H=1800,q=1,QD=2.5,IM={},LD=0,NM=['a','b','bg-reve','bg-mare','bg-alba'];
-NM.forEach(function(n){var i=new Image();i.onload=function(){i.ok=1;if((n==='a'||n==='b')&&window.createImageBitmap)createImageBitmap(i).then(function(b){IM[n]=b;LD++;ready()},function(){LD++;ready()});else{LD++;ready()}};i.onerror=function(){LD++;ready()};IM[n]=i;i.src='img/'+n+'.webp?v=34'});
+NM.forEach(function(n){var i=new Image();i.onload=function(){i.ok=1;if((n==='a'||n==='b')&&window.createImageBitmap)createImageBitmap(i).then(function(b){IM[n]=b;LD++;ready()},function(){LD++;ready()});else{LD++;ready()}};i.onerror=function(){LD++;ready()};IM[n]=i;i.src='img/'+n+'.webp?v=35'});
 setTimeout(function(){LD=99;ready()},45000);
 function ready(){var b=$('over').children[2];if(!b||$('over').hidden)return;var p=LD/NM.length;b.disabled=p<1;b.textContent=p<1?'CHARGEMENT '+Math.floor(p*100)+' %':b.dataset.t;picker();[].forEach.call(document.querySelectorAll('.say canvas'),function(c){pic(c,c.dataset.p)})}
 function size(){var r=$('stage').getBoundingClientRect(),d=Math.min(QD,window.devicePixelRatio||1);cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d);q=Math.min(1,(r.width<r.height?r.width/11.8:Math.min(r.width/17,r.height/8.4))*d/T);W=cv.width/q;H=cv.height/q}
@@ -210,8 +210,6 @@ function rainbow(){if(trail.length<2)return;var n=trail.length,b=(P.dash>0?22:17
 
 function statue(o){var t=o.t,n=!o.dead?P.dash>0&&o.x-P.x<700?2:1:t<.07?3:t<.18?4:t<.34?5:t<.55?6:0;if(!n)return;var s=SPR[o.f+'-'+n];obj(o.f+'-'+n,o.x,(o.dead?o.y1:o.y)-16*o.z,0,SS*o.z,s[4],s[5])}
 
-function baton(x,y,a,f){var s=SPR.baton,z=.43*q;cx.save();cx.translate(sx(x),sy(y));cx.rotate(a);cx.scale(Math.abs(f)<.08?.08:f,1);cx.drawImage(IM.a,s[0],s[1],s[2],s[3],-165*z,-21*z,s[2]*z,s[3]*z);cx.restore()}
-
 var HALO=null;function halo(){HALO=document.createElement('canvas');HALO.width=HALO.height=128;var g=HALO.getContext('2d'),f=g.createRadialGradient(64,64,4,64,64,64);f.addColorStop(0,'#fffbe0f0');f.addColorStop(.35,'#ffe45cb0');f.addColorStop(.7,'#ff3df050');f.addColorStop(1,'#ff3df000');g.fillStyle=f;g.fillRect(0,0,128,128);return HALO}
 
 function chat(){var D=P.dead,d=!D&&P.dash>0,c=CAT[HERO],k=HK[HERO],vy=P.vy,n,s,a,y;
@@ -224,10 +222,8 @@ function chat(){var D=P.dead,d=!D&&P.dash>0,c=CAT[HERO],k=HK[HERO],vy=P.vy,n,s,a
 
 function loqui(){if(CAT[HERO])return chat();var D=P.dead,d=!D&&P.dash>0,vy=P.vy,n=D?'uj-'+(P.sit?P.sit<.85?'11':'12':D<.2?'09':'10'):d?'uj-0'+Math.max(5,8-Math.floor((DT-P.dash)/.045)):P.on?'un-0'+(1+Math.floor(P.ph/62)%8):'uj-0'+(P.hel>0?3:vy>1150?1:vy>300?2:vy>-350?3:4);
  var s=SPR[n],k=HK.loqui,up=P.sit?0:P.on?(s[8]||0)*k:83-s[5]*k,a=P.sit?0:D?-Math.max(0,D-.2)*8:P.on?-Math.atan(P.sl):d?0:-Math.max(-.12,Math.min(.12,vy/9000)),y=P.y-3+up;
- if(D)obj('baton',P.bt[0],P.bt[1],P.bt[4],.43);
  var pc=P.on&&!D?0:74;
- function body(x,al){cx.globalAlpha=al;cx.save();cx.translate(sx(P.x),sy(P.y+pc));cx.rotate(a);cx.translate(-sx(P.x),-sy(P.y+pc));obj(n,x,y,0,k,s[4],s[3]);
-  if(!P.dead)baton(x+(s[6]-s[4])*k,y+(s[3]-s[7])*k,d||P.hel>0?0:-Math.sin(P.ph/90)*.06,P.hel>0?Math.cos(time*26):1);cx.restore();cx.globalAlpha=1}
+ function body(x,al){cx.globalAlpha=al;cx.save();cx.translate(sx(P.x),sy(P.y+pc));cx.rotate(a);cx.translate(-sx(P.x),-sy(P.y+pc));obj(n,x,y,0,k,s[4],s[3]);cx.restore();cx.globalAlpha=1}
  if(d){body(P.x-150,.22);body(P.x-75,.4)}body(P.x,1)}
 function draw(dt){if(!cv.width)return;cx.imageSmoothingEnabled=true;cx.imageSmoothingQuality='medium';
  
