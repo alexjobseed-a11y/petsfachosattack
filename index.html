@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Pets Fachos Attack</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Pets Fachos">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#2a1552">
+<meta property="og:title" content="Pets Fachos Attack">
+<meta property="og:image" content="https://alexjobseed-a11y.github.io/petsfachosattack/img/icon-512.png">
+<meta property="og:description" content="Cours, saute, et fonce dans les fachos. Tu as trois souhaits.">
+<link rel="icon" href="img/icon-192.png">
+<style>
+@font-face{font-family:Ch;src:url(fonts/russo-one-latin-400-normal.woff2) format('woff2');font-display:block}
+@font-face{font-family:Neon;src:url(fonts/mr-dafoe-latin-400-normal.woff2) format('woff2');font-display:block}
+@font-face{font-family:Aw;src:url(fonts/audiowide-latin-400-normal.woff2) format('woff2');font-display:block}
+@font-face{font-family:Fig;src:url(fonts/figtree-latin-600-normal.woff2) format('woff2')}
+:root{color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:#2a1552;overflow:hidden;overscroll-behavior:none}
+body{font:600 17px/1.4 Fig,system-ui,sans-serif;color:#fff6e6;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:none}
+button:focus-visible{outline:3px solid #fff}
+#app{position:fixed;inset:0;display:flex;flex-direction:column}
+#stage{flex:1;position:relative;overflow:hidden;min-height:0;touch-action:none}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block}
+#hud{position:absolute;top:calc(8px + env(safe-area-inset-top));left:12px;right:8px;display:flex;align-items:center;gap:14px;font:13px Aw;text-shadow:2px 2px 0 #2a1552,-1px 0 #2a1552,0 -1px #2a1552,1px 0 #2a1552;pointer-events:none}
+#hp{color:#ff6b6b}#st{color:#ffd447;flex:1}
+#over{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:14% 20px 0;text-align:center;gap:12px}
+#over[hidden]{display:none}
+#over h1{font:25px/1.35 Aw;color:#ffd447;text-shadow:3px 3px 0 #2a1552}
+#over p{max-width:320px;background:#2a1552cc;padding:8px 14px}
+#over button{background:#d8303f;font:14px Aw;padding:18px 26px;box-shadow:0 5px 0 #7c1626}
+#over button:active{transform:translateY(4px);box-shadow:none}
+#over button:disabled{background:#3a4478;box-shadow:none}#lv[hidden]{display:none!important}
+#hud{z-index:1}#hud button{pointer-events:auto;min-width:44px;height:44px;font:13px Aw;text-shadow:inherit}#hp{color:#ffe45c;letter-spacing:2px;font-size:17px}#st{color:#fff6e6;flex:1;text-align:right;font-size:16px}
+#tip{position:absolute;left:14px;right:14px;top:20%;text-align:center;pointer-events:none;font:21px/1.5 Aw;color:#ffe45c;text-shadow:3px 3px 0 #2a1552,-2px 0 #2a1552,0 -2px #2a1552,2px 0 #2a1552,0 2px #2a1552}
+#over h1{white-space:pre-line;font-size:25px;color:#ffe45c}.bx{width:min(100%,330px);background:#2a1552e0;padding:12px 16px;display:grid;gap:8px}#over .bx p{background:none;padding:0;max-width:none}.rec{color:#ffe45c}
+.r{display:flex;justify-content:space-between;align-items:baseline}.r b{font:15px Aw}.tot{border-top:3px solid #ffe45c;padding-top:10px;color:#ffe45c}
+#over button{background:#d43f8d;box-shadow:0 5px 0 #7a1c50;margin-top:6px}
+#ctl{flex:none;display:flex;justify-content:space-between;align-items:center;height:calc(174px + env(safe-area-inset-bottom));padding:0 22px env(safe-area-inset-bottom);background:#2a1552;border-top:5px solid #ff3df0;touch-action:none}
+#ctl button{width:min(116px,34vw);display:flex;flex-direction:column;gap:5px;align-items:center;font:600 16px/20px Fig;padding:8px 0;position:relative}#ctl button::after{content:'';position:absolute;inset:-20px -22px -30px}
+#ctl i{display:block;width:100%;aspect-ratio:448/426;background:url(img/btn.webp?v=13) 0 0/200% 200%;pointer-events:none}#ctl #J i{background-position-x:100%}#ctl button.p i{background-position-y:100%}
+#ctl .tu i{animation:go .25s infinite alternate}#ctl .tu{color:#ffe45c}@keyframes go{to{filter:brightness(1.25) drop-shadow(0 0 9px #ffe45c);transform:scale(1.07)}}
+@media(orientation:landscape) and (max-height:560px){#ctl{position:absolute;left:0;right:0;bottom:0;height:130px;background:none;border:0;pointer-events:none}#ctl button{pointer-events:auto;width:92px;opacity:.92;text-shadow:0 0 3px #2a1552,2px 2px 0 #2a1552}#over{padding-top:2%;gap:8px}#over button{padding:12px 24px}.bx{gap:3px;padding:8px 14px}}
+
+#over{gap:16px}#over h1{font:400 1px/1 Ch;text-shadow:none;margin-bottom:4px}#over h1 b{display:block;font:400 min(19vw,84px)/1 Ch;letter-spacing:.02em;padding:0 .12em;transform:skewX(-9deg);background:linear-gradient(#fff 12%,#9be4ff 30%,#3f63e8 47%,#1c1250 52%,#e233c4 57%,#ff9be6 74%,#fff 88%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(1px 0 0 #fff) drop-shadow(-1px 0 0 #fff) drop-shadow(0 3px 0 #2a1552) drop-shadow(0 0 9px #ff3df0)}#over h1.w b{font-size:min(13vw,60px)}#over h1.t b{font-size:min(17vw,74px);line-height:.92}
+#over h1 i,#tip{font:400 min(14vw,60px)/1.05 Neon;color:#fff;text-shadow:0 0 3px #ff8df3,0 0 9px #ff3df0,0 0 22px #ff3df0,2px 3px 0 #8a1190,-1px -1px 0 #c21fc0,1px -1px 0 #c21fc0,-1px 1px 0 #c21fc0}#over h1 i{display:block;margin-top:-.42em;transform:rotate(-6deg);position:relative}
+#tip{top:15%;font-size:min(13vw,58px);transform:rotate(-5deg)}
+.bx{border:2px solid #ff3df0;border-radius:12px;box-shadow:0 0 14px #ff3df0a0,inset 0 0 16px #ff3df040;background:#1c0f45e6!important}.r b{color:#7ef6ff;text-shadow:0 0 8px #19d3ff}.tot,.rec{color:#ffb3f3!important;border-color:#ff3df0!important}.tot b{color:#fff;font-size:19px}
+#over button{background:linear-gradient(#ff63d8,#b41fd0 55%,#6a1fc4)!important;border:2px solid #ffe3fb;border-radius:12px;box-shadow:0 0 16px #ff3df0,inset 0 1px 0 #fff8!important;font:400 17px Aw;letter-spacing:.06em;text-shadow:0 2px 0 #5a0f80}#over button:disabled{filter:saturate(.4) brightness(.8);font-size:13px}
+#hud,#hud button{text-shadow:0 0 6px #ff3df0,0 0 2px #2a1552,2px 2px 0 #4a1378,-1px -1px 0 #4a1378,1px -1px 0 #4a1378,-1px 1px 0 #4a1378;color:#fff}#st{font:400 23px Aw;color:#fff}#hp{color:#ff9df2}#hud button{font-size:17px}
+#ctl button{font:400 14px/20px Aw;letter-spacing:.05em;color:#ff8df3;text-shadow:0 0 8px #ff3df0}#ctl #J{color:#7ef6ff;text-shadow:0 0 8px #19d3ff}
+@media(orientation:landscape) and (max-height:560px){#over{gap:7px}#over h1 b{font-size:58px}#over h1.w b,#over h1.t b{font-size:46px}#over h1 i{font-size:40px}#over button{padding:10px 24px}#ctl button,#ctl #J{text-shadow:0 0 4px #2a1552,2px 2px 0 #2a1552,-1px -1px 0 #2a1552}}
+
+#over .he{display:flex;gap:8px;justify-content:center}#over .he button{flex:1;min-width:0;margin:0;padding:6px 2px 7px;background:#2a1552!important;border:2px solid #7a4bd0;box-shadow:none!important;font:400 13px Aw;letter-spacing:.03em;text-shadow:none;color:#cdb8ff}#over .he canvas{display:block;width:100%;height:66px;margin-bottom:3px;pointer-events:none}
+#over .he button[aria-pressed=true]{border-color:#7ef6ff;color:#fff;box-shadow:0 0 14px #19d3ff!important;background:#46248c!important}
+@media(orientation:landscape) and (max-height:560px){.bx{width:min(100%,420px)}#over .he canvas{height:54px}#over .he button{padding:3px 2px}#over .r~.he canvas{height:32px;margin:0}#over .r{line-height:1.2}#over .tot{padding-top:4px;border-width:2px}}
+@media(orientation:portrait) and (max-height:700px){#over{padding-top:7%;gap:10px}#over h1.t b{font-size:min(15vw,60px)}#over button{padding:12px 24px}.bx{padding:8px 12px}#over .he canvas{height:52px}}
+</style>
+</head>
+<body>
+<div id="app">
+ <div id="stage"><canvas id="cv"></canvas>
+  <div id="hud"><span id="hp"></span><span id="st"></span><button id="pz" aria-label="Pause">II</button><button id="snd" aria-label="Son">♪</button></div>
+  <div id="tip" aria-live="polite"></div><div id="over"></div>
+ </div>
+ <div id="ctl"><button id="S"><i></i>FONCER</button><button id="J"><i></i>SAUTER</button></div>
+</div>
+<script src="sprites.js?v=21"></script>
+<script src="music.js?v=21"></script>
+<script src="game.js?v=21"></script>
+<script src="song.js?v=21" async onload="MUSIC.load()"></script>
+</body>
+</html>
