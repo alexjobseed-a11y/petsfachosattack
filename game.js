@@ -169,7 +169,7 @@ addEventListener('keydown',function(e){if(mode!=='play'||paused)return;if(KJ[e.c
 
 
 var cv=$('cv'),cx=cv.getContext('2d',{alpha:false}),W=1792,H=1800,q=1,QD=2.5,IM={},LD=0,NM=['a','b','bg-reve','bg-mare','bg-alba'];
-NM.forEach(function(n){var i=new Image();i.onload=function(){i.ok=1;if((n==='a'||n==='b')&&window.createImageBitmap)createImageBitmap(i).then(function(b){IM[n]=b;LD++;ready()},function(){LD++;ready()});else{LD++;ready()}};i.onerror=function(){LD++;ready()};IM[n]=i;i.src='img/'+n+'.webp?v=32'});
+NM.forEach(function(n){var i=new Image();i.onload=function(){i.ok=1;if((n==='a'||n==='b')&&window.createImageBitmap)createImageBitmap(i).then(function(b){IM[n]=b;LD++;ready()},function(){LD++;ready()});else{LD++;ready()}};i.onerror=function(){LD++;ready()};IM[n]=i;i.src='img/'+n+'.webp?v=33'});
 setTimeout(function(){LD=99;ready()},45000);
 function ready(){var b=$('over').children[2];if(!b||$('over').hidden)return;var p=LD/NM.length;b.disabled=p<1;b.textContent=p<1?'CHARGEMENT '+Math.floor(p*100)+' %':b.dataset.t;picker();[].forEach.call(document.querySelectorAll('.say canvas'),function(c){pic(c,c.dataset.p)})}
 function size(){var r=$('stage').getBoundingClientRect(),d=Math.min(QD,window.devicePixelRatio||1);cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d);q=Math.min(1,(r.width<r.height?r.width/11.8:Math.min(r.width/17,r.height/8.4))*d/T);W=cv.width/q;H=cv.height/q}
