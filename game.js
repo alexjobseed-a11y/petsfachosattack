@@ -126,15 +126,31 @@ function picker(){[].forEach.call(document.querySelectorAll('.he button'),functi
  var c=b.firstChild,n=k==='loqui'?'un-01':CAT[k][0]+'08',a=SPR[n],d=Math.min(3,window.devicePixelRatio||1),w=c.clientWidth*d,h=c.clientHeight*d,z=Math.min(w/(a[2]+6),h/230);if(LD<NM.length||!w)return;c.width=w;c.height=h;var g=c.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(IM.a,a[0],a[1],a[2],a[3],(w-a[2]*z)/2,(h-a[3]*z)/2,a[2]*z,a[3]*z)})}
 function title(){mode='title';begin();over('PETS FACHOS\nAttack\u00a0!',PICK+'<p>Cours, saute, et fonce dans les fachos. Tu as trois souhaits.</p>'+(BEST?'<p class="rec">Record : '+num(BEST)+'</p>':''),'COURIR',function(){pts=[0,0,0];KO=[0,0];wish=0;go()});picker()}
 function go(){SH={n:0,t:0,s:''};begin();mode='play';hud(1);MUSIC.play(['intro','build','chorus'][wish])}
-var SAY={mur:['La falaise n’a pas bougé.','Un mur ! Classique.'],vide:['{N} vole bien. Pas longtemps.','En bas, il n’y a rien. {N} a vérifié.'],facho:['Un facho, ça ne se contourne pas : ça se renverse.','Il fallait foncer !']};
+
+var SAY={
+ loqui:{mur:['UN MUR ! Je l’ai trouvé avec ma tête !','J’ai gagné contre le mur ! Non ? On vérifie ? ENCORE !','Le bâton est intact. LE BÂTON EST INTACT.','C’était un accident. Un accident très précis.'],
+  vide:['J’ai vu un bâton en bas ! C’était un nuage. ENCORE !','Je sais voler ! Je ne sais pas atterrir !','J’ai suivi mon nez. Mon nez ne connaît pas le vide.','On tombe, on remue la queue, on repart !'],
+  facho:['Je voulais le mordre ! J’ai oublié d’ouvrir la bouche !','Il n’a même pas lancé la balle ! Quel monstre !','Mon bâton était prêt. MOI, PRESQUE.','Celui-là, il a un goût de rien du tout. Grrr !'],
+  pause:['Pause ? PAUSE ? D’accord. Je suis TRÈS calme.']},
+ wicca:{mur:['Un mur. Comme c’est original.','L’île a bougé. Ne discute pas.','J’ai vérifié : c’est solide.','Ce mur vient d’entrer sur ma liste.'],
+  vide:['Je ne tombe pas. J’explore vers le bas.','Neuf vies, disent-ils. Je tiens les comptes.','On retombe toujours sur ses pattes. Encore faut-il un sol.','Le vide et moi, on s’est regardés. Il a perdu.'],
+  facho:['Je suis une sorcière, pas un paillasson.','On fonce DEDANS. Je ne le répéterai pas.','Il sentait la défaite et l’eau de Cologne.','Je n’oublie jamais un visage. Surtout les moches.'],
+  pause:['Prends ton temps. J’ai neuf vies.']},
+ sirius:{mur:['Arre baba ! Qui a mis un mur ici ? Zéro organisation !','BONK ! Ma tête va bien, ji. Le mur, je ne sais pas.','Full-on piège, yaar ! Je dépose une réclamation !','J’ai fait un câlin au mur. Un peu froid, na ?'],
+  vide:['Arre, je volais ! Tu as vu ? Bon, trois secondes !','En bas, que des nuages, yaar. Zéro croquette.','Chute first class, ji ! Cinq étoiles, je recommande !','Qui a rangé le sol ? Il était là il y a une minute !'],
+  facho:['Il est plus grand que mon bol, yaar ! BEAUCOUP plus grand !','J’ai dit bonjour. Pas de réponse. Shameless fellow !','La prochaine fois, BONK d’abord, politesse après. Chalo !','C’était un échauffement, ji ! Très réaliste, na ?'],
+  pause:['Chai break, ji ! Deux minutes, pas plus !']}},LS='';
+function says(why){var L=SAY[HERO][why],l;do l=L[Math.random()*L.length|0];while(L.length>1&&l===LS);LS=l;return'<div class="say"><canvas data-p="'+(HERO==='loqui'?why==='pause'?'uj-12':'uj-11':CAT[HERO][1]+'02')+'"></canvas><p><b>'+NOM[HERO]+'</b>'+l.replace(/ ([!?:])/g,'\u00a0$1')+'</p></div>'}
+
+function pic(c,n){var a=SPR[n],d=Math.min(3,window.devicePixelRatio||1),w=c.clientWidth*d,h=c.clientHeight*d;if(LD<NM.length||!w)return;var z=Math.min(w/(a[2]+6),h/(a[3]+4));c.width=w;c.height=h;var g=c.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(IM.a,a[0],a[1],a[2],a[3],(w-a[2]*z)/2,h-a[3]*z,a[2]*z,a[3]*z)}
 function tally(){pts[wish]=Math.floor(score);wish++;var tot=pts[0]+pts[1]+pts[2],rows='';for(var i=0;i<wish;i++)rows+='<div class="r"><span>Souhait '+(i+1)+'</span><b>'+num(pts[i])+'</b></div>';
- if(wish<3){var l=SAY[P.why];mode='wait';return over('SOUHAIT '+wish+'\n'+['Envolé !','Évaporé !'][wish-1],'<p>'+l[wish%l.length].replace('{N}',NOM[HERO])+'</p>'+rows,'SOUHAIT '+(wish+1),go)}
+ if(wish<3){mode='wait';return over('SOUHAIT '+wish+'\n'+['Envolé !','Évaporé !'][wish-1],says(P.why)+rows,'SOUHAIT '+(wish+1),go)}
  var rec=tot>BEST;if(rec){BEST=tot;try{localStorage.setItem('loqui-arcobaleno',tot)}catch(e){}}mode='wait';rows+='<div class="r tot"><span>Total</span><b>'+num(tot)+'</b></div>';if(rec)[523,659,784,1047,1319].forEach(function(f,i){sfx(f,.2,'square',.045,0,i*.1)});
  
  var ko='<p class="ko"><b>'+KO[0]+'</b> facho'+(KO[0]>1?'s':'')+' dégommé'+(KO[0]>1?'s':'')+(KO[1]?'<span>et '+KO[1]+' statue'+(KO[1]>1?'s':'')+' en miettes</span>':'')+'</p>';
  over(rec?'RECORD\nMagnifique !':'FIN\ndu rêve',ko+rows+(rec?'':'<p class="rec">Record : '+num(BEST)+'</p>')+PICK,'KEEP FIGHTING',function(){pts=[0,0,0];KO=[0,0];wish=0;go()});picker()}
 var hs='';function hud(f){var t=num(score);if(t!==hs||f){hs=t;$('st').textContent=t;if(f)$('hp').textContent='★'.repeat(3-wish)+'☆'.repeat(wish)}}
-function pause(v){paused=v;if(v)over('PAUSE\nRespire...','<p>'+NOM[HERO]+' reprend son souffle.</p>','REPRENDRE',function(){paused=0})}
+function pause(v){paused=v;if(v)over('PAUSE\nRespire...',says('pause'),'REPRENDRE',function(){paused=0})}
 
 
 function jump(){if(mode==='play'&&!paused){K.j=1;K.jp=.13}}function dash(){if(mode==='play'&&!paused)K.dp=.14}
@@ -147,9 +163,9 @@ addEventListener('keydown',function(e){if(mode!=='play'||paused)return;if(KJ[e.c
 
 
 var cv=$('cv'),cx=cv.getContext('2d',{alpha:false}),W=1792,H=1800,q=1,QD=2.5,IM={},LD=0,NM=['a','b','bg-reve','bg-mare','bg-alba'];
-NM.forEach(function(n){var i=new Image();i.onload=function(){i.ok=1;if((n==='a'||n==='b')&&window.createImageBitmap)createImageBitmap(i).then(function(b){IM[n]=b;LD++;ready()},function(){LD++;ready()});else{LD++;ready()}};i.onerror=function(){LD++;ready()};IM[n]=i;i.src='img/'+n+'.webp?v=27'});
+NM.forEach(function(n){var i=new Image();i.onload=function(){i.ok=1;if((n==='a'||n==='b')&&window.createImageBitmap)createImageBitmap(i).then(function(b){IM[n]=b;LD++;ready()},function(){LD++;ready()});else{LD++;ready()}};i.onerror=function(){LD++;ready()};IM[n]=i;i.src='img/'+n+'.webp?v=28'});
 setTimeout(function(){LD=99;ready()},45000);
-function ready(){var b=$('over').children[2];if(!b||$('over').hidden)return;var p=LD/NM.length;b.disabled=p<1;b.textContent=p<1?'CHARGEMENT '+Math.floor(p*100)+' %':b.dataset.t;picker()}
+function ready(){var b=$('over').children[2];if(!b||$('over').hidden)return;var p=LD/NM.length;b.disabled=p<1;b.textContent=p<1?'CHARGEMENT '+Math.floor(p*100)+' %':b.dataset.t;picker();[].forEach.call(document.querySelectorAll('.say canvas'),function(c){pic(c,c.dataset.p)})}
 function size(){var r=$('stage').getBoundingClientRect(),d=Math.min(QD,window.devicePixelRatio||1);cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d);q=Math.min(1,(r.width<r.height?r.width/11.8:Math.min(r.width/17,r.height/8.4))*d/T);W=cv.width/q;H=cv.height/q}
 function sx(x){return(x-cam)*q}function sy(y){return cv.height-(y-camY)*q}
 
